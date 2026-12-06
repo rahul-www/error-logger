@@ -1,4 +1,6 @@
 import typer
+from pathlib import Path
+from .db import init_db, get_connection, DB_PATH
 
 
 app = typer.Typer()
@@ -6,16 +8,6 @@ app = typer.Typer()
 @app.callback()
 def callback():
     """errlog"""
-    
-@app.command()
-def create():
-    
-    typer.echo("Created the file: Errorlog.lg")
-
-@app.command()
-def add():
-    
-    typer.echo("Add the error to the logger")
 
 @app.command()    
 def resolve():
